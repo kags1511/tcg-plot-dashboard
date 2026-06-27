@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pth
+*.parquet
+*.zip
+*.gz
+*.tar
+*.log
+.env
