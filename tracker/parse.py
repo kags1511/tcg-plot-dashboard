@@ -150,6 +150,9 @@ def find_end(data):
     end_reason is a readable string. Falls back to ('unknown') when no RESULT
     log is present (e.g. a truncated replay) so downstream code can skip cleanly.
     """
+    # newer logs store the terminal result/reason at top-level (exact, no scan)
+    if data.get("end_reason") is not None and data.get("end_result") is not None:
+        return data["end_result"], data["end_reason"]
     for step in data.get("steps") or []:
         for view in step:
             if not view:
